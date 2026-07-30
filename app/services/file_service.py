@@ -2,18 +2,17 @@ import logging
 
 from pathlib import Path
 from uuid import uuid4
+
 from app.core.paths import TEMP_DIR
 
 from aiogram import Bot
 
-TEMP_DIR = Path("storage/temp")
-
-TEMP_DIR.mkdir(
-    parents=True,
-    exist_ok=True,
-)
-
 logger = logging.getLogger(__name__)
+
+
+def generate_filename(extension: str) -> str:
+    
+    return f"{uuid4()}.{extension}"
 
 
 async def download_file(
@@ -22,20 +21,22 @@ async def download_file(
     extension: str,
 ) -> Path:
     """
-    Скачивает файл из Telegram во временную папку.
+    Скачивает файл из Telegram.
     Возвращает путь к сохраненному файлу.
     """
 
-    file = await bot.get_file(file_id)
+    telegram_file = await bot.get_file(file_id)
 
-    filename = f"{uuid4()}.{extension}"
+    filename = generate_filename(extension)
 
     destination = TEMP_DIR / filename
 
     await bot.download_file(
-        file_path=file.file_path,
+        file_path=telegram_file.file_path,
         destination=destination,
     )
+
+    logger.info("Файл сохранен: %s", destination)
 
     return destination
 
@@ -43,7 +44,6 @@ async def download_file(
 def delete_file(path: Path) -> None:
     try:
         path.unlink()
-        logger.info("Файл %s удален", path)
+        logger.info("Файл удален: %s", path)
     except FileNotFoundError:
-        logger.warning("Файл %s не найден при удалении", path)
-    
+        logger.warning("Файл не найден при удалении: %s", path)

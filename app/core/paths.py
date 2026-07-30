@@ -1,11 +1,12 @@
 from pathlib import Path
 
-BASE_DIR = Path.cwd()
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 STORAGE_DIR = BASE_DIR / "storage"
 
 TEMP_DIR = STORAGE_DIR / "temp"
 
-OUTPUT_DIR = STORAGE_DIR / "output"
-
-LOGS_DIR = BASE_DIR / "logs"
+TEMP_DIR.mkdir(
+    parents=True,
+    exist_ok=True,
+)
