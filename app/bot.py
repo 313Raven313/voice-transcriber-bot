@@ -4,7 +4,9 @@ from aiogram.enums import ParseMode
 
 from app.utils.config import get_settings
 from app.handlers.start import router as start_router
+from app.handlers.audio import router as audio_router
 from app.middlewares.database import DatabaseMiddleware
+
 
 settings = get_settings()
 
@@ -17,5 +19,8 @@ bot = Bot(
 )
 
 dp = Dispatcher()
+
 dp.update.middleware(DatabaseMiddleware())
+
 dp.include_router(start_router)
+dp.include_router(audio_router)
