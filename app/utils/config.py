@@ -1,4 +1,5 @@
 from functools import lru_cache
+
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -13,6 +14,10 @@ class Settings(BaseSettings):
     
     redis_host: str = "localhost"
     redis_port: int = 6379
+
+    speech_model_size: str = "base"
+    speech_device: str = "cpu"
+    speech_compute_type: str = "int8"
     
     model_config = SettingsConfigDict(
         env_file=".env",
