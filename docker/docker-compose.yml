@@ -1,0 +1,11 @@
+services:
+  bot:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file: ../.env
+    restart: unless-stopped
+    volumes:
+      - whisper-cache:/root/.cache/huggingface
+volumes:
+  whisper-cache:

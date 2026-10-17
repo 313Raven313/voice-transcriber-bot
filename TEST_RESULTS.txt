@@ -1,0 +1,5 @@
+Python 3.12 / Linux
+27 unittest tests passed.
+Gemini request format, modes, key header, 429 cooldown, region/network errors, incomplete/empty responses tested with mocks.
+compileall passed.
+No live Telegram, Gemini, PostgreSQL, small-model inference, Docker or Windows execution.
